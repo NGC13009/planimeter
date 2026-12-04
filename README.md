@@ -24,7 +24,7 @@ Planimeter 是一个纯机械结构的尺子一样的东西。
 
 下图就是本程序的仿真面积仪的示意图，图中，橙色杆子是线段PE也就是极点到肘关节，蓝色是线段ET也就是肘关节到描迹针。黄色圆是转轮（对应于实际面积仪上面的带刻度转轮，程序里面不好仿真摩擦转动的效果，但是我给出了这个转轮理论上获得的滚动长度），洋红色瞄准器一样的就是描迹针。
 
-![本程序的机构如下图所示](assets\planimeter_preview.png)
+![本程序的机构如下图所示](assets/planimeter_preview.png)
 
 测轮轮轴平行于描迹臂，因此只记录垂直于杆的运动分量：
 
@@ -34,7 +34,7 @@ $$
 
 反过来，沿杆方向的分量只让测轮打滑，不进入读数。程序中，把测轮位移拆成两条路径并叠加显示，
 
-![程序工作的截图](assets\overlay_live.png)
+![程序工作的截图](assets/overlay_live.png)
 
 程序内的含义是：
 
@@ -660,7 +660,7 @@ python planimeter.py
 图标由 [assets/make_icon.py](assets/make_icon.py)（依赖 Pillow）绘制，改动后重新生成再打包：
 
 ```powershell
-python assets\make_icon.py
+python assets/make_icon.py
 ```
 
 > [!NOTE]
