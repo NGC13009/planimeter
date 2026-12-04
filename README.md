@@ -29,7 +29,7 @@ Planimeter 是一个纯机械结构的尺子一样的东西。
 测轮轮轴平行于描迹臂，因此只记录垂直于杆的运动分量：
 
 $$
-\mathrm{d}s = \mathrm{d}W \cdot \mathbf{n}, \qquad \mathbf{n} = \operatorname{perp}\!\left(\frac{T-E}{\lVert T-E\rVert}\right)
+ds = dW \cdot \mathbf{n}, \qquad \mathbf{n} = \frac{(T-E)^{\perp}}{|T-E|}
 $$
 
 反过来，沿杆方向的分量只让测轮打滑，不进入读数。程序中，把测轮位移拆成两条路径并叠加显示，
@@ -51,7 +51,7 @@ $$
 沿闭合边界积分得到：
 
 $$
-A = L\,s + k\,\pi r^2, \qquad r^2 = R^2 + L^2 - 2Lw
+A = L s + k \pi r^2, \qquad r^2 = R^2 + L^2 - 2Lw
 $$
 
 其中 `s` 为测轮滚过弧长，`k` 为描迹针绕极点的圈数（极点在图形外时为 0），`w` 为测轮到肘关节的距离。程序取 `w = L/2`，此时零圆半径 `r = R`，修正项就是 `k·πR²`。
@@ -88,8 +88,8 @@ $$
 | \(E\) | 肘关节 |
 | \(T\) | 描迹针 |
 | \(W\) | 测轮与纸面的接触点 |
-| \(R\) | 极臂长，\( | E-P | =R\) |
-| \(L\) | 描迹臂长，\( | T-E | =L\) |
+| \(R\) | 极臂长，\(\vert E-P\vert=R\) |
+| \(L\) | 描迹臂长，\(\vert T-E\vert=L\) |
 | \(w\) | 测轮沿描迹臂到肘关节的距离，\(0<w<L\) |
 
 记
@@ -101,7 +101,7 @@ $$
 于是 \(|u|=1\)，\(n\) 是描迹臂的单位法向，且 \(u\times n=1\)。测轮位置为
 
 $$
-W=E+w\,u.
+W=E+w u.
 $$
 
 令 \(\phi\) 是 \(E-P\) 的方向角，\(\theta\) 是 \(u\) 的方向角，令
@@ -123,7 +123,7 @@ $$
 然后考虑把极点放在原点，写
 
 $$
-E=R(\cos\phi,\sin\phi)=R\,e^{i\phi},
+E=R(\cos\phi,\sin\phi)=R e^{i\phi},
 \qquad
 u=(\cos\theta,\sin\theta)=e^{i\theta},
 $$
@@ -131,9 +131,9 @@ $$
 则
 
 $$
-T=E+L\,u,
+T=E+L u,
 \qquad
-W=E+w\,u.
+W=E+w u.
 $$
 
 测轮轮轴平行于 \(u\)，所以测轮只能在垂直于 \(u\) 的方向上滚动。若测轮接触点在时间 \(dt\) 内位移 \(dW\)，则测轮转过的弧长为
@@ -150,7 +150,7 @@ $$
 
 只会让测轮侧向打滑，不产生转动。这一点是理解整个仪器的关键。
 
-把 \(dE\) 分解到 \(u,n\) 两个方向。因为 \(dE=R\,d\phi\,n_{\phi}\)，其中 \(n_{\phi}=(-\sin\phi,\cos\phi)\)，而
+把 \(dE\) 分解到 \(u,n\) 两个方向。因为 \(dE=R d\phi n_{\phi}\)，其中 \(n_{\phi}=(-\sin\phi,\cos\phi)\)，而
 
 $$
 n_{\phi}\cdot u=\sin(\theta-\phi)=\sin\alpha,
@@ -161,24 +161,24 @@ $$
 所以
 
 $$
-dE=R\,d\phi\left(\sin\alpha\,u+\cos\alpha\,n\right).
+dE=R d\phi(\sin\alpha u+\cos\alpha n).
 $$
 
-又因为 \(|u|=1\)，有 \(du=d\theta\,n\)，于是
+又因为 \(|u|=1\)，有 \(du=d\theta n\)，于是
 
 $$
-dW=dE+w\,du
-=R\sin\alpha\,d\phi\,u
-+\left(R\cos\alpha\,d\phi+w\,d\theta\right)n.
+dW=dE+w du
+=R\sin\alpha d\phi u
++(R\cos\alpha d\phi+w d\theta)n.
 $$
 
 因此
 
 $$
-\boxed{\,dl=R\sin\alpha\,d\phi\,},
+dl=R\sin\alpha d\phi ,
 \qquad
-\boxed{\,ds=R\cos\alpha\,d\phi+w\,d\theta\,}.
-\tag{1}
+ds=R\cos\alpha d\phi+w d\theta .
+\qquad\text{(1)}
 $$
 
 这就是测轮读数的微分形式：只有 \(ds\) 那一项会进入读数。
@@ -190,10 +190,8 @@ $$
 设描迹针沿闭合分段 \(C^{1}\) 曲线 \(\gamma\) 运动，机构在运动过程中不经过退化位形，则
 
 $$
-\boxed{
-A(\gamma)=L\,s(\gamma)+\pi r^{2}k(\gamma)
-}
-\tag{2}
+A(\gamma)=L s(\gamma)+\pi r^{2}k(\gamma)
+\qquad\text{(2)}
 $$
 
 其中
@@ -222,8 +220,8 @@ $$
 由上一节，直接得到
 
 $$
-ds=dW\cdot n=R\cos\alpha\,d\phi+w\,d\theta.
-\tag{3}
+ds=dW\cdot n=R\cos\alpha d\phi+w d\theta.
+\qquad\text{(3)}
 $$
 
 证毕。
@@ -234,44 +232,42 @@ $$
 
 $$
 A=\frac12\oint_{\gamma}T\times dT.
-\tag{4}
+\qquad\text{(4)}
 $$
 
-由 \(T=E+Lu\)、\(dT=dE+L\,d\theta\,n\)，得
+由 \(T=E+Lu\)、\(dT=dE+L d\theta n\)，得
 
 $$
-\begin{aligned}
 T\times dT
-&=(E+Lu)\times(dE+L\,d\theta\,n)\\
-&=E\times dE
-+L\,d\theta\,(E\times n)
-+L\,(u\times dE)
+=(E+Lu)\times(dE+L d\theta n)
+=E\times dE
++L d\theta (E\times n)
++L (u\times dE)
 +L^{2}d\theta.
-\end{aligned}
-\tag{5}
+\qquad\text{(5)}
 $$
 
 逐项计算：
 
 $$
 E\times dE=R^{2}d\phi,
-\tag{6}
+\qquad\text{(6)}
 $$
 
 $$
 E\times n
-=R\,e^{i\phi}\times n
+=R e^{i\phi}\times n
 =R\cos(\phi-\theta)
 =R\cos\alpha,
-\tag{7}
+\qquad\text{(7)}
 $$
 
 $$
 u\times dE
-=u\times\left(R\,d\phi\,n_{\phi}\right)
-=R\cos(\theta-\phi)\,d\phi
-=R\cos\alpha\,d\phi.
-\tag{8}
+=u\times(R d\phi n_{\phi})
+=R\cos(\theta-\phi) d\phi
+=R\cos\alpha d\phi.
+\qquad\text{(8)}
 $$
 
 代回 (5)：
@@ -279,37 +275,35 @@ $$
 $$
 T\times dT
 =R^{2}d\phi
-+LR\cos\alpha\,(d\theta+d\phi)
++LR\cos\alpha (d\theta+d\phi)
 +L^{2}d\theta.
-\tag{9}
+\qquad\text{(9)}
 $$
 
 另一方面，由 (3)，
 
 $$
-L\,ds=LR\cos\alpha\,d\phi+Lw\,d\theta.
-\tag{10}
+L ds=LR\cos\alpha d\phi+Lw d\theta.
+\qquad\text{(10)}
 $$
 
 用 (9) 减去 (10)：
 
 $$
-\begin{aligned}
-\frac12 T\times dT-L\,ds
-&=\frac12R^{2}d\phi
-+\frac12LR\cos\alpha\,(d\theta-d\phi)
-+\frac12\left(L^{2}-2Lw\right)d\theta.
-\end{aligned}
-\tag{11}
+\frac12 T\times dT-L ds
+=\frac12R^{2}d\phi
++\frac12LR\cos\alpha (d\theta-d\phi)
++\frac12(L^{2}-2Lw)d\theta.
+\qquad\text{(11)}
 $$
 
 注意 \(\alpha=\theta-\phi\)，所以 \(d\theta-d\phi=d\alpha\)。沿闭合曲线积分，
 
 $$
-\oint_{\gamma}\cos\alpha\,d\alpha
+\oint_{\gamma}\cos\alpha d\alpha
 =\oint_{\gamma}d(\sin\alpha)
 =0,
-\tag{12}
+\qquad\text{(12)}
 $$
 
 因为 \(\sin\alpha\) 是单值周期函数，闭合回路上首尾相同。于是对 (11) 积分得到
@@ -317,8 +311,8 @@ $$
 $$
 A-Ls
 =\frac12R^{2}\oint d\phi
-+\frac12\left(L^{2}-2Lw\right)\oint d\theta.
-\tag{13}
++\frac12(L^{2}-2Lw)\oint d\theta.
+\qquad\text{(13)}
 $$
 
 记
@@ -332,29 +326,27 @@ $$
 分别为肘关节绕极点的圈数和描迹臂方向绕自身的圈数。则
 
 $$
-\boxed{
 A=Ls+\pi R^{2}k_{\phi}
-+\pi\left(L^{2}-2Lw\right)k_{\theta}.
-}
-\tag{14}
++\pi(L^{2}-2Lw)k_{\theta}.
+\qquad\text{(14)}
 $$
 
 证毕。
 
 #### 引理 3：两个绕数相等
 
-设 \(\beta=\angle PET\) 是三角形 \(P\!E\!T\) 在 \(E\) 处的内角，\(d=|T-P|\)。由余弦定理，
+设 \(\beta=\angle PET\) 是三角形 \(PET\) 在 \(E\) 处的内角，\(d=|T-P|\)。由余弦定理，
 
 $$
 \cos\beta=\frac{R^{2}+L^{2}-d^{2}}{2RL}.
-\tag{15}
+\qquad\text{(15)}
 $$
 
 描迹针走的是闭合曲线，所以 \(d(t)\) 是周期函数；因此 \(\beta(t)\) 是连续周期函数，并且取值在 \([0,\pi]\) 内。固定装配分支下，两臂夹角 \(\alpha\) 与 \(\beta\) 只相差一个常数 \(\pi\)（取决于定向），所以 \(\alpha(t)\) 也是连续周期函数，净变化为零：
 
 $$
 \oint d\alpha=0.
-\tag{16}
+\qquad\text{(16)}
 $$
 
 但由 \(\alpha=\theta-\phi\)，有
@@ -362,15 +354,15 @@ $$
 $$
 \oint d\alpha
 =\oint d\theta-\oint d\phi
-=2\pi\left(k_{\theta}-k_{\phi}\right).
-\tag{17}
+=2\pi(k_{\theta}-k_{\phi}).
+\qquad\text{(17)}
 $$
 
 结合 (16) 得
 
 $$
-\boxed{k_{\theta}=k_{\phi}=:k.}
-\tag{18}
+k_{\theta}=k_{\phi}=:k.
+\qquad\text{(18)}
 $$
 
 直观上，肘关节在半径为 \(R\) 的圆上运动，而两臂夹角是三角形内角，不可能在闭合过程中“多转一圈”；因此极臂和描迹臂的转角必须同步。
@@ -382,13 +374,11 @@ $$
 把 (18) 代入 (14)：
 
 $$
-\begin{aligned}
 A
-&=Ls+\pi R^{2}k+\pi\left(L^{2}-2Lw\right)k\\
-&=Ls+\pi\left(R^{2}+L^{2}-2Lw\right)k\\
-&=Ls+\pi r^{2}k.
-\end{aligned}
-\tag{19}
+=Ls+\pi R^{2}k+\pi(L^{2}-2Lw)k
+=Ls+\pi(R^{2}+L^{2}-2Lw)k
+=Ls+\pi r^{2}k.
+\qquad\text{(19)}
 $$
 
 这正是 (2)，也就是**定理：极式测面仪面积公式**。证毕。
@@ -398,18 +388,18 @@ $$
 由
 
 $$
-T=R\,e^{i\phi}+L\,e^{i\theta}.
-\tag{20}
+T=R e^{i\phi}+L e^{i\theta}.
+\qquad\text{(20)}
 $$
 
 若 \(R>L\)，把第二项连续收缩为零：
 
 $$
-T_{t}=R\,e^{i\phi}+tL\,e^{i\theta},
+T_{t}=R e^{i\phi}+tL e^{i\theta},
 \qquad t\in[0,1].
 $$
 
-因为 \(|R\,e^{i\phi}|=R>L\ge tL\)，所以 \(T_{t}\) 始终不为零。绕数在连续形变下不变，因此 \(T\) 绕原点的圈数等于 \(R\,e^{i\phi}\) 的圈数，即 \(k_{\phi}=k\)。若 \(L>R\)，同理把第一项收缩为零，得到 \(k=k_{\theta}=k\)。若 \(R=L\)，在 \(T=P\) 处机构奇异；代码取 \(R>L\)，因此不涉及这一情形。于是 \(k\) 就是描迹针绕极点的圈数。
+因为 \(|R e^{i\phi}|=R>L\ge tL\)，所以 \(T_{t}\) 始终不为零。绕数在连续形变下不变，因此 \(T\) 绕原点的圈数等于 \(R e^{i\phi}\) 的圈数，即 \(k_{\phi}=k\)。若 \(L>R\)，同理把第一项收缩为零，得到 \(k=k_{\theta}=k\)。若 \(R=L\)，在 \(T=P\) 处机构奇异；代码取 \(R>L\)，因此不涉及这一情形。于是 \(k\) 就是描迹针绕极点的圈数。
 
 ### 其他推论与物理解释
 
@@ -419,7 +409,7 @@ $$
 
 $$
 A=Ls.
-\tag{21}
+\qquad\text{(21)}
 $$
 
 这就是常见的“测轮读数乘以描迹臂长”公式。此时 \(w\) 完全不出现在结果中：测轮装在描迹臂的哪个位置都一样。
@@ -430,7 +420,7 @@ $$
 
 $$
 A=Ls\pm\pi r^{2}.
-\tag{22}
+\qquad\text{(22)}
 $$
 
 符号由描迹方向决定。这个常数不是经验修正，而是绕数项 \(\pi r^{2}k\) 的直接结果。
@@ -446,8 +436,8 @@ $$
 代入 (2) 得
 
 $$
-L\,s=A-\pi r^{2}=0.
-\tag{23}
+L s=A-\pi r^{2}=0.
+\qquad\text{(23)}
 $$
 
 也就是说，沿零圆描迹一圈，测轮净读数为零。这正是“零圆”这个名字的来源。
@@ -458,7 +448,7 @@ $$
 r^{2}=R^{2}+L^{2}-2L\cdot\frac{L}{2}=R^{2},
 \qquad
 r=R.
-\tag{24}
+\qquad\text{(24)}
 $$
 
 所以极点在图形内时的修正项恰好是 \(\pi R^{2}\)，也就是肘关节绕极点扫出的圆面积。这让程序里的常数有一个很直观的几何解释。
@@ -477,33 +467,31 @@ $$
 令
 
 $$
-\omega=\frac12\,T\times dT,
+\omega=\frac12 T\times dT,
 \qquad
 \eta=ds=dW\cdot n.
-\tag{25}
+\qquad\text{(25)}
 $$
 
 由引理 2 的计算可得局部恒等式
 
 $$
-\boxed{
-\omega=L\,\eta+\frac12 r^{2}\,d\theta+d\Phi
-}
-\tag{26}
+\omega=L \eta+\frac12 r^{2} d\theta+d\Phi
+\qquad\text{(26)}
 $$
 
 其中
 
 $$
-\Phi=\frac12\left(LR\sin\alpha-R^{2}\alpha\right).
-\tag{27}
+\Phi=\frac12(LR\sin\alpha-R^{2}\alpha).
+\qquad\text{(27)}
 $$
 
 验证：直接求导，
 
 $$
 d\Phi
-=\frac12\left(LR\cos\alpha-R^{2}\right)d\alpha,
+=\frac12(LR\cos\alpha-R^{2})d\alpha,
 $$
 
 而 (11) 给出
@@ -512,25 +500,25 @@ $$
 \omega-L\eta-\frac12r^{2}d\theta
 =\frac12R^{2}d\phi
 -\frac12R^{2}d\theta
-+\frac12LR\cos\alpha\,d\alpha
-=\frac12\left(LR\cos\alpha-R^{2}\right)d\alpha
++\frac12LR\cos\alpha d\alpha
+=\frac12(LR\cos\alpha-R^{2})d\alpha
 =d\Phi.
 $$
 
 沿闭合曲线积分 (26)：
 
 $$
-A=Ls+\pi r^{2}k_{\theta}+\left[\Phi\right]_{\gamma}.
-\tag{28}
+A=Ls+\pi r^{2}k_{\theta}+[\Phi]_{\gamma}.
+\qquad\text{(28)}
 $$
 
 因为 \(\sin\alpha\) 是周期函数，而 \(\alpha\) 的净变化为 \(2\pi(k_{\theta}-k_{\phi})\)，所以
 
 $$
-\left[\Phi\right]_{\gamma}
+[\Phi]_{\gamma}
 =-\frac12R^{2}\cdot2\pi(k_{\theta}-k_{\phi})
 =-\pi R^{2}(k_{\theta}-k_{\phi}).
-\tag{29}
+\qquad\text{(29)}
 $$
 
 代入 (28) 并利用 \(k_{\theta}=k_{\phi}=k\)，仍然得到
@@ -555,7 +543,7 @@ $$
 对每一小段计算肘关节 \(E_{i}\)，再取中点法向
 
 $$
-n_{i+1/2}=\frac{n_{i}+n_{i+1}}{\lVert n_{i}+n_{i+1}\rVert},
+n_{i+1/2}=\frac{n_{i}+n_{i+1}}{\| n_{i}+n_{i+1}\|},
 $$
 
 并累加
@@ -569,8 +557,8 @@ $$
 $$
 A_{\text{poly}}
 =\frac12\sum_{i=0}^{N-1}
-\left(T_{i}\times T_{i+1}\right).
-\tag{30}
+(T_{i}\times T_{i+1}).
+\qquad\text{(30)}
 $$
 
 对光滑曲线，中点法向的测轮积分具有二阶精度，折线面积也二阶逼近真实面积；两者之差主要来自离散化。单元测试中取 3600 个采样点，几何面积与测轮面积的相对差约为 \(10^{-5}\) 量级。
