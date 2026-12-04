@@ -1,0 +1,3 @@
+PySide6>=6.5
+# 仅 assets/make_icon.py 生成图标时需要
+Pillow>=10.0
